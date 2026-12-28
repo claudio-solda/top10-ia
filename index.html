@@ -30,16 +30,16 @@ const ias=[
 ["Gemini","Google","Integrada ao Gmail, Docs, Drive e Android; entende fotos e vídeos.","Alguns recursos dependem do plano.","https://gemini.google.com","texto foto pesquisa voz"],
 ["Copilot","Microsoft","Trabalha dentro do Word, Excel, PowerPoint, Outlook e Teams.","O uso completo nos programas do Office pode exigir plano pago.","https://copilot.microsoft.com","reuniao apresentacao texto"],
 ["Perplexity","Perplexity","Pesquisa na internet e mostra as fontes de cada resposta.","Não é a melhor para textos longos.","https://www.perplexity.ai","pesquisa"],
-["Fathom","Fathom","Grava, transcreve e resume reuniões do Zoom, Meet e Teams. Tem plano grátis.","Avise os participantes antes de gravar.","https://fathom.video","reuniao"],
+["Fathom","Fathom","Grava, transcreve e resume reuniões do Zoom, Meet e Teams. Tem plano grátis. Outra opção: Tactiq, extensão do Chrome que transcreve sem robô na chamada (grátis: 10 transcrições por mês).","Avise os participantes antes de gravar.","https://fathom.video","reuniao",["Tactiq","https://tactiq.io"]],
 ["Google Flow","Google","Cria vídeos curtos com som a partir de texto ou foto, com créditos grátis diários.","Cada clipe dura poucos segundos.","https://labs.google/flow","video"],
 ["Midjourney","Midjourney","Imagens artísticas e realistas de alta qualidade.","É paga e os pedidos saem melhor com detalhes.","https://www.midjourney.com","foto"],
 ["Gamma","Gamma","Monta apresentações e slides a partir de um tema ou texto.","Revise o conteúdo antes de apresentar.","https://gamma.app","apresentacao"],
 ["ElevenLabs","ElevenLabs","Transforma texto em narração com voz natural.","O plano grátis é limitado.","https://elevenlabs.io","voz video"]];
-const cats={todas:["Todas",""],reuniao:["Reuniões","Para reuniões: Fathom para gravar e resumir. No Teams com plano da empresa, Copilot."],video:["Vídeos","Para vídeos: Google Flow. Para a narração, ElevenLabs."],foto:["Fotos","Para fotos: ChatGPT para criar e editar; Midjourney para visual mais artístico."],texto:["Textos","Para textos e documentos: Claude."],apps:["Apps","Para criar apps: Claude."],pesquisa:["Pesquisa","Para pesquisar com fontes: Perplexity."],apresentacao:["Slides","Para slides rápidos: Gamma."],voz:["Voz","Para narração: ElevenLabs. Para conversar falando: ChatGPT."]};
+const cats={todas:["Todas",""],reuniao:["Reuniões","Para reuniões: Fathom para gravar e resumir; Tactiq se quiser só a transcrição. No Teams com plano da empresa, Copilot."],video:["Vídeos","Para vídeos: Google Flow. Para a narração, ElevenLabs."],foto:["Fotos","Para fotos: ChatGPT para criar e editar; Midjourney para visual mais artístico."],texto:["Textos","Para textos e documentos: Claude."],apps:["Apps","Para criar apps: Claude."],pesquisa:["Pesquisa","Para pesquisar com fontes: Perplexity."],apresentacao:["Slides","Para slides rápidos: Gamma."],voz:["Voz","Para narração: ElevenLabs. Para conversar falando: ChatGPT."]};
 function mostrar(k){
 f.innerHTML=Object.entries(cats).map(([c,v])=>`<button data-c="${c}" aria-pressed="${c==k}">${v[0]}</button>`).join("");
 dica.textContent=cats[k][1];
-l.innerHTML=ias.map((a,i)=>k=="todas"||a[5].split(" ").includes(k)?`<article><h2>${i+1}. ${a[0]}</h2><small>${a[1]}</small><p>${a[2]}</p><p class="mu">Atenção: ${a[3]}</p><a href="${a[4]}" target="_blank" rel="noopener">Abrir ${a[0]}</a></article>`:"").join("")}
+l.innerHTML=ias.map((a,i)=>k=="todas"||a[5].split(" ").includes(k)?`<article><h2>${i+1}. ${a[0]}</h2><small>${a[1]}</small><p>${a[2]}</p><p class="mu">Atenção: ${a[3]}</p><a href="${a[4]}" target="_blank" rel="noopener">Abrir ${a[0]}</a>${a[6]?` | <a href="${a[6][1]}" target="_blank" rel="noopener">Abrir ${a[6][0]}</a>`:""}</article>`:"").join("")}
 const f=document.getElementById("f"),l=document.getElementById("l"),dica=document.getElementById("dica");
 f.onclick=e=>{const c=e.target.dataset.c;if(c)mostrar(c)};mostrar("todas");
 </script></body></html>
